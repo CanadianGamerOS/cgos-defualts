@@ -13,9 +13,8 @@ source=(
     'zprofile'
     'cg-aliases.sh'
     'os-release'
-    'fastfetch.jsonc'
 )
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 package() {
     # Shell config (skel — applies to new users)
@@ -29,7 +28,4 @@ package() {
 
     # Distro branding
     install -Dm644 os-release    "$pkgdir/usr/lib/os-release"
-
-    # fastfetch config (system-wide default)
-    install -Dm644 fastfetch.jsonc "$pkgdir/etc/fastfetch/config.jsonc"
 }
