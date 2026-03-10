@@ -7,6 +7,7 @@ arch=('any')
 url="https://gitlab.com/canadiangamerOS/cgos-defualts"
 license=('MIT')
 depends=('zsh' 'fastfetch-cgos')
+install=cgos-defaults.install
 
 source=(
     'zshrc'
@@ -24,14 +25,4 @@ package() {
 
     # pacman wrapper alias
     install -Dm644 cg-aliases.sh "$pkgdir/etc/profile.d/cg-aliases.sh"
-}
-
-post_install() {
-    if ! grep -q '^\[cgos\]' /etc/pacman.conf; then
-        printf '\n[cgos]\nSigLevel = Never\nServer = https://cgos-repo.canadian-gamer.com/x86_64\nServer = https://cgos-repo-cd5cb0.gitlab.io/x86_64\n' >> /etc/pacman.conf
-    fi
-}
-
-post_upgrade() {
-    post_install
 }
