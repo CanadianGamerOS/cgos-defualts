@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `/etc/skel/.bash_profile` and `/root/.bash_profile` — sources the aliases profile
 - `/etc/profile.d/cg-aliases.sh` — the `cg` pacman wrapper function
 
-The `.install` script appends the `[cgos]` custom repo block to `/etc/pacman.conf` on install/upgrade.
+The `.install` script appends the `[cgos]` custom repo block to `/etc/pacman.conf` on install/upgrade, and copies `bashrc`/`bash_profile` into `/etc/skel/` (those paths are owned by the `bash` package, so they can't be claimed directly via pacman's file list — see `cgos-defaults.install`).
 
 ## Building the package
 
@@ -29,8 +29,8 @@ After changing any source file, update `sha256sums` in `PKGBUILD` or keep them a
 |------|-------------|
 | `zshrc` | `/etc/skel/.zshrc`, `/root/.zshrc` |
 | `zprofile` | `/etc/skel/.zprofile`, `/root/.zprofile` |
-| `bashrc` | `/etc/skel/.bashrc`, `/root/.bashrc` |
-| `bash_profile` | `/etc/skel/.bash_profile`, `/root/.bash_profile` |
+| `bashrc` | `/root/.bashrc` (direct); `/usr/share/cgos-defaults/bashrc` → copied to `/etc/skel/.bashrc` by `.install` |
+| `bash_profile` | `/root/.bash_profile` (direct); `/usr/share/cgos-defaults/bash_profile` → copied to `/etc/skel/.bash_profile` by `.install` |
 | `cg-aliases.sh` | `/etc/profile.d/cg-aliases.sh` |
 
 `cgos-defaults.install` runs `post_install`/`post_upgrade` hooks via pacman to register the custom CGOS pacman repository.

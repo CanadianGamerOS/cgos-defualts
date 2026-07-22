@@ -2,6 +2,11 @@ post_install() {
     if ! grep -q '^\[cgos\]' /etc/pacman.conf; then
         printf '\n[cgos]\nSigLevel = Never\nServer = https://cgos-repo.canadian-gamer.com/x86_64\nServer = https://cgos-repo-cd5cb0.gitlab.io/x86_64\n' >> /etc/pacman.conf
     fi
+
+    # /etc/skel/.bashrc and /etc/skel/.bash_profile are owned by the 'bash'
+    # package, so we overwrite them here instead of via pacman's file list.
+    cp /usr/share/cgos-defaults/bashrc /etc/skel/.bashrc
+    cp /usr/share/cgos-defaults/bash_profile /etc/skel/.bash_profile
 }
 
 post_upgrade() {

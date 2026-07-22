@@ -25,10 +25,14 @@ package() {
     install -Dm644 zshrc         "$pkgdir/root/.zshrc"
     install -Dm644 zprofile      "$pkgdir/etc/skel/.zprofile"
     install -Dm644 zprofile      "$pkgdir/root/.zprofile"
-    install -Dm644 bashrc        "$pkgdir/etc/skel/.bashrc"
     install -Dm644 bashrc        "$pkgdir/root/.bashrc"
-    install -Dm644 bash_profile  "$pkgdir/etc/skel/.bash_profile"
     install -Dm644 bash_profile  "$pkgdir/root/.bash_profile"
+
+    # /etc/skel/.bashrc and /etc/skel/.bash_profile are owned by the 'bash'
+    # package, so we can't install directly over them (pacman file conflict).
+    # Ship them here instead; cgos-defaults.install copies them into skel.
+    install -Dm644 bashrc        "$pkgdir/usr/share/cgos-defaults/bashrc"
+    install -Dm644 bash_profile  "$pkgdir/usr/share/cgos-defaults/bash_profile"
 
     # pacman wrapper alias
     install -Dm644 cg-aliases.sh "$pkgdir/etc/profile.d/cg-aliases.sh"
