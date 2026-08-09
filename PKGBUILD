@@ -6,7 +6,7 @@ pkgdesc="CGOS base defaults: shell config, aliases, and branding"
 arch=('any')
 url="https://gitlab.com/canadiangamerOS/cgos-defualts"
 license=('MIT')
-depends=('fastfetch-cgos')
+depends=('fastfetch-cgos' 'cgos-keyring')
 optdepends=('zsh: zsh shell support' 'bash: bash shell support')
 install=cgos-defaults.install
 

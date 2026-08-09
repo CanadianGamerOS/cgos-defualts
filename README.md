@@ -12,7 +12,7 @@ Base shell configuration and branding for **CanadianGamer OS (CGOS)**, an Arch L
 | `bash_profile` | `/root/.bash_profile` directly; `/etc/skel/.bash_profile` via `.install` | sources the aliases profile |
 | `cg-aliases.sh` | `/etc/profile.d/cg-aliases.sh` | the `cg` pacman wrapper function |
 
-`cgos-defaults.install` also appends the `[cgos]` custom repo block to `/etc/pacman.conf` on install/upgrade, and copies the bash files into `/etc/skel/` since those paths are owned by the `bash` package and can't be claimed directly through pacman's file list.
+`cgos-defaults.install` copies the bash files into `/etc/skel/` since those paths are owned by the `bash` package and can't be claimed directly through pacman's file list. Trusting the CGOS signing key and adding the `[cgos]` repo block to `/etc/pacman.conf` is handled by the `cgos-keyring` dependency instead — see that package for bootstrap instructions.
 
 ## The `cg` command
 
